@@ -1,0 +1,35 @@
+# Datos de prueba, PoC :4180 y entornos locales (NO subir)
+prueba/
+repositorio/
+e2e_lab/
+.venv-e2e/
+.venv/
+venv/
+__pycache__/
+scripts/
+
+# Artefactos AI-DLC y reglas internas del workspace (NO subir)
+aidlc/
+aidlc-workflows/
+AGENTS.md
+
+# Secretos, credenciales AWS, tokens y bases locales (NO subir)
+.env
+.env.*
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+*secret*
+*token*
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.db
+
+# Dependencias y archivos del sistema
+node_modules/
+.DS_Store
+*.log

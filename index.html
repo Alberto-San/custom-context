@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura Interactiva UC-042 — Estudio NiFi / DataStage</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Top Studio Bar -->
+    <header class="studio-header">
+      <div class="studio-brand">
+        <div class="brand-dot">UC</div>
+        <div>
+          <div class="brand-name">Arquitectura Lógica UC-042</div>
+          <div class="brand-sub">Clic en cualquier caja = Qué hace en palabras simples · Profundiza solo donde necesites</div>
+        </div>
+      </div>
+
+      <div class="diagram-switcher" role="tablist" aria-label="Seleccionar diagrama">
+        <button id="tab-prod" class="diag-tab active" data-diagram="production">
+          <span class="diag-num">1</span> Producción de Datos <span class="diag-sub">(Ingesta · AST · Almacenes)</span>
+        </button>
+        <button id="tab-cons" class="diag-tab" data-diagram="consumption">
+          <span class="diag-num">2</span> Consumo de Datos <span class="diag-sub">(Router · Tools · Respuesta)</span>
+        </button>
+      </div>
+
+      <div class="zoom-controls">
+        <div class="seg" role="group" aria-label="Nivel de detalle">
+          <button id="btn-mode-simple" class="active" data-view-mode="simple" title="Nombres intuitivos y mínimo de información">Vista Simple</button>
+          <button id="btn-mode-tech" data-view-mode="tech" title="Nombres técnicos exactos (SHA-256, AST, BM25, SQL)">Vista Técnica</button>
+        </div>
+        <button id="btn-zoom-out" class="btn btn-sm" title="Alejar">−</button>
+        <button id="btn-zoom-fit" class="btn btn-sm" title="Ajustar vista">Ajustar</button>
+        <button id="btn-zoom-in" class="btn btn-sm" title="Acercar">+</button>
+      </div>
+    </header>
+
+    <!-- Compact Guided Trace Bar -->
+    <div class="trace-bar">
+      <span class="trace-label">Rutas guiadas:</span>
+      <div id="trace-pills" class="trace-pills"></div>
+      <span id="trace-hint" class="trace-inline-hint"></span>
+    </div>
+
+    <!-- Full-Viewport Interactive NiFi / DataStage Workspace -->
+    <main class="canvas-stage" aria-label="Lienzo de arquitectura interactiva">
+      <!-- Mode 1: 5 Stacked Independent Production Flows -->
+      <div id="stacked-flows-stage" class="stacked-flows-stage"></div>
+
+      <!-- Mode 2: Full-Viewport Single Canvas (Consumo de Datos) -->
+      <canvas id="global-flow-canvas" class="hidden"></canvas>
+
+      <!-- Floating selection toast when single-clicking a wire -->
+      <div id="edge-toast" class="edge-toast hidden"></div>
+
+      <div class="canvas-help-badge">
+        <strong>Clic / Doble clic en caja:</strong> Esquemas E/S, Propiedades y Emulador · <strong>Doble clic en link:</strong> FlowFile JSON · <strong>Scroll:</strong> bajar entre flujos
+      </div>
+    </main>
+  </div>
+
+  <!-- Draggable Floating Sub-Window (NiFi / DataStage Stage & Link Modal) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden"></div>
+  <section id="subwindow" class="subwindow hidden" role="dialog" aria-modal="true" aria-label="Inspector de componente o conexión">
+    <div id="subwin-drag-handle" class="subwin-header" title="Arrastra para mover la ventana">
+      <div class="subwin-title-wrap">
+        <span class="drag-grip" aria-hidden="true">⋮⋮</span>
+        <div>
+          <div id="subwin-kicker" class="subwin-kicker"></div>
+          <h2 id="subwin-title" class="subwin-title"></h2>
+        </div>
+      </div>
+      <div id="subwin-header-actions" class="subwin-header-actions"></div>
+    </div>
+
+    <div id="subwin-tabs" class="subwin-tabs"></div>
+    <div id="subwin-body" class="subwin-body"></div>
+  </section>
+
+  <!-- Secondary Raw File Viewer Drawer (opens from citations/buttons inside subwindow) -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="evidence-drawer" class="drawer hidden" aria-label="Archivo original">
+    <div class="drawer-header">
+      <div>
+        <div id="drawer-kicker" class="kicker"></div>
+        <h3 id="drawer-title" style="margin:2px 0 0;font-size:15px;"></h3>
+      </div>
+      <button id="drawer-close" class="btn btn-sm">✕</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

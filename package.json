@@ -1,0 +1,9 @@
+{
+  "name": "knowledgelab-uc042",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Laboratorio interactivo de diseño y consumo de conocimiento híbrido (Documentos Heterogéneos + Multi-Repo CI/CD)",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
